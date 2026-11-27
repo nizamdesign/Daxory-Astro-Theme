@@ -1,0 +1,31 @@
+---
+import type { Project } from '../lib/strapi';
+
+interface Props {
+  project: Project;
+  /** Desktop slot class: is-one … is-four. */
+  slot: string;
+}
+
+const { project, slot } = Astro.props;
+---
+
+<a
+  href={project.link}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={project.title}
+  class:list={['project-image-block', slot, 'w-inline-block']}
+>
+  <img
+    src={project.image.src}
+    loading="lazy"
+    sizes={project.image.srcset ? '(max-width: 767px) 100vw, (max-width: 991px) 95vw, 940.0000610351562px' : undefined}
+    srcset={project.image.srcset}
+    alt={project.image.alt}
+    class="project-image"
+  />
+  <div class="project-button">
+    <img src="/images/Project-Button-Arrow.svg" loading="lazy" alt="Project Button Arrow" class="project-button-arrow" />
+  </div>
+</a>

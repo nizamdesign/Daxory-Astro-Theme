@@ -1,0 +1,14 @@
+{
+  "services": [
+    { "title": "Web design", "slug": "web-design", "order": 1, "image": "Service-Image-2.webp", "alt": "Service Image" },
+    { "title": "Development", "slug": "development", "order": 2, "image": "Service-Image-1.webp", "alt": "Service Image" },
+    { "title": "Branding & Identity", "slug": "branding-identity", "order": 3, "image": "Sevice-Image-3.webp", "alt": "Service Image" },
+    { "title": "App design", "slug": "app-design", "order": 4, "image": "Sevice-Image-4.webp", "alt": "Service Image" }
+  ],
+  "projects": [
+    { "title": "Project two", "slug": "project-two", "order": 1, "link": "https://dribbble.com/", "image": "Project-Image-2.webp", "alt": "Project Image" },
+    { "title": "Project one", "slug": "project-one", "order": 2, "link": "https://dribbble.com/", "image": "Project-Image-1.webp", "alt": "Project Image" },
+    { "title": "Project three", "slug": "project-three", "order": 3, "link": "https://dribbble.com/", "image": "Project-Image-3.webp", "alt": "Project Image" },
+    { "title": "Project four", "slug": "project-four", "order": 4, "link": "https://dribbble.com/", "image": "Project-Image-4.webp", "alt": "Project Image" }
+  ]
+}

@@ -1,0 +1,21 @@
+---
+import home from '../../data/homepage.json';
+---
+
+<section data-w-id="fa3a8223-3122-6598-a6ed-aa79898d477d" class="home-marquee overflow-none">
+  <div class="home-marquee-content-wrap">
+    <div class="home-marquee-content-block">
+      {
+        [0, 1].map(() => (
+          <div class="home-marquee-item">
+            {home.logos.map((logo) => (
+              <div class="home-marquee-logo-block">
+                <img src={logo} loading="lazy" alt="Marquee Logo" class="home-marquee-logo" />
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

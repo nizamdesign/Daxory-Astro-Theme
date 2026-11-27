@@ -1,0 +1,20 @@
+<svg width="620" height="621" viewBox="0 0 620 621" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_f_12135_144)">
+<path d="M499.344 120.468L292.399 500.353L120.208 328.783L499.344 120.468Z" fill="#27A5FF"/>
+</g>
+<g filter="url(#filter1_f_12135_144)">
+<path d="M415.429 204.686L297.375 421.396L199.147 323.522L415.429 204.686Z" fill="#F4F4F4"/>
+</g>
+<defs>
+<filter id="filter0_f_12135_144" x="0.208496" y="0.468018" width="619.135" height="619.885" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="60" result="effect1_foregroundBlur_12135_144"/>
+</filter>
+<filter id="filter1_f_12135_144" x="99.1467" y="104.686" width="416.282" height="416.71" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="50" result="effect1_foregroundBlur_12135_144"/>
+</filter>
+</defs>
+</svg>

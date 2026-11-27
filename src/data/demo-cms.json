@@ -1,0 +1,14 @@
+{
+  "services": [
+    { "slug": "web-design", "title": "Web design", "order": 1, "image": { "src": "/images/Service-Image-2.webp", "srcset": "/images/Service-Image-2-p-500.webp 500w, /images/Service-Image-2.webp 764w", "alt": "Service Image" } },
+    { "slug": "development", "title": "Development", "order": 2, "image": { "src": "/images/Service-Image-1.webp", "srcset": "/images/Service-Image-1-p-500.webp 500w, /images/Service-Image-1.webp 764w", "alt": "Service Image" } },
+    { "slug": "branding-identity", "title": "Branding & Identity", "order": 3, "image": { "src": "/images/Sevice-Image-3.webp", "srcset": "/images/Sevice-Image-3-p-500.webp 500w, /images/Sevice-Image-3.webp 764w", "alt": "Service Image" } },
+    { "slug": "app-design", "title": "App design", "order": 4, "image": { "src": "/images/Sevice-Image-4.webp", "srcset": "/images/Sevice-Image-4-p-500.webp 500w, /images/Sevice-Image-4.webp 764w", "alt": "Service Image" } }
+  ],
+  "projects": [
+    { "slug": "project-two", "title": "Project two", "order": 1, "link": "https://dribbble.com/", "image": { "src": "/images/Project-Image-2.webp", "srcset": "/images/Project-Image-2-p-500.webp 500w, /images/Project-Image-2-p-800.webp 800w, /images/Project-Image-2-p-1080.webp 1080w, /images/Project-Image-2.webp 1256w", "alt": "Project Image" } },
+    { "slug": "project-one", "title": "Project one", "order": 2, "link": "https://dribbble.com/", "image": { "src": "/images/Project-Image-1.webp", "srcset": "/images/Project-Image-1-p-500.webp 500w, /images/Project-Image-1-p-800.webp 800w, /images/Project-Image-1-p-1080.webp 1080w, /images/Project-Image-1.webp 1294w", "alt": "Project Image" } },
+    { "slug": "project-three", "title": "Project three", "order": 3, "link": "https://dribbble.com/", "image": { "src": "/images/Project-Image-3.webp", "srcset": "/images/Project-Image-3-p-500.webp 500w, /images/Project-Image-3-p-800.webp 800w, /images/Project-Image-3-p-1080.webp 1080w, /images/Project-Image-3.webp 1202w", "alt": "Project Image" } },
+    { "slug": "project-four", "title": "Project four", "order": 4, "link": "https://dribbble.com/", "image": { "src": "/images/Project-Image-4.webp", "srcset": "/images/Project-Image-4-p-500.webp 500w, /images/Project-Image-4-p-800.webp 800w, /images/Project-Image-4-p-1080.webp 1080w, /images/Project-Image-4.webp 1374w", "alt": "Project Image" } }
+  ]
+}

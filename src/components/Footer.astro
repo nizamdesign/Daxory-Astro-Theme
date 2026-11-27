@@ -1,0 +1,88 @@
+---
+import config from '../config/config.json';
+import menu from '../config/menu.json';
+import social from '../config/social.json';
+import SocialIcon from './SocialIcon.astro';
+
+interface Props {
+  /** Interaction id of the footer reveal on this page. */
+  wId: string;
+  /** Anchor the "back to top" arrow scrolls to. */
+  backToTop: string;
+}
+
+const { wId, backToTop } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<section class="footer-section position-relative overflow-none">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div data-w-id={wId} class="footer-content-wrap">
+      <div class="footer-content-block">
+        <div class="footer-top-content">
+          <a href={backToTop} class="footer-back-to-home-block w-inline-block" aria-label="Back to top">
+            <div class="position-relative overflow-none">
+              <img src="/images/Arrow.svg" loading="lazy" alt="Arrow Icon" class="footer-dropdown-icon" />
+            </div>
+          </a>
+          <div class="footer-community">
+            <div class="footer-community-links-block">
+              <p class="body-text-default">{social.title}</p>
+            </div>
+            <div class="footer-commnunity-links">
+              {
+                social.links.map((link, index) => (
+                  <a
+                    data-w-id={index === social.links.length - 1 ? 'b7f4c78a-fab3-ae84-82db-6ff117e091b2' : undefined}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={link.name}
+                    class="footer-community-link-block w-inline-block"
+                  >
+                    <div aria-hidden="true" class="footer-community-icon w-embed">
+                      <SocialIcon icon={link.icon} />
+                    </div>
+                    <div class="hover-bg" />
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+          <div class="footer-brand-content">
+            <div class="footer-links-content">
+              {
+                menu.footer.map((link) => {
+                  const isCurrent = link.url === currentPath;
+                  return (
+                    <a
+                      href={link.url}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      class:list={['footer-link-block w-inline-block', { 'w--current': isCurrent }]}
+                    >
+                      <div class="footer-link-text">{link.name}</div>
+                    </a>
+                  );
+                })
+              }
+            </div>
+            <div class="footer-brand-block overflow-none">
+              <img src={config.site.footerLogo} loading="lazy" alt={config.site.title} class="footer-brand-image" />
+            </div>
+          </div>
+          <div class="footer-bottom-content">
+            <div class="site-credit-info-block">
+              <div class="site-credit-text">
+                Design by <a href={config.credits.designBy.url} target="_blank" rel="noopener" class="span-link">{config.credits.designBy.label}</a> - Powered by <a href={config.credits.poweredBy.url} target="_blank" rel="noopener" class="span-link">{config.credits.poweredBy.label}</a>
+              </div>
+            </div>
+            <div class="site-credit-info-block">
+              <div class="site-credit-text">{config.credits.copyright}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-glow"></div>
+</section>

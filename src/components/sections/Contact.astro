@@ -1,0 +1,126 @@
+---
+import config from '../../config/config.json';
+import home from '../../data/homepage.json';
+
+type Field = { name: string; label: string; placeholder: string; type: 'text' | 'email' | 'tel'; id: string };
+
+const { tag, title, submitLabel, waitLabel, successMessage, errorMessage } = home.contact;
+const fields = home.contact.fields as Field[];
+const { formAction, formMethod } = config.contact;
+---
+
+<section id="Contact-Section" class="contact-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="contact-content-wrap">
+      <div class="contact-content-block">
+        <div class="section-tag-block">
+          <div class="tag-text">{tag}</div>
+        </div>
+        <div class="contact-main">
+          <div class="contact-header-block">
+            <div data-w-id="f0ea523c-08c6-b10f-ddba-88196c58c32a" class="header-block width-sm-500px">
+              <h2 class="section-header weight-normal">{title}</h2>
+            </div>
+          </div>
+          <div class="contact-form-block w-form">
+            <form
+              id="email-form"
+              name="email-form"
+              data-name="Email Form"
+              action={formAction || '#'}
+              method={formMethod}
+              data-endpoint={formAction}
+              class="contact-form"
+            >
+              <div class="contact-text-field-content">
+                {
+                  fields.map((field, index) => (
+                    <div
+                      data-w-id={index === 0 ? '5fc3f4c1-28ea-7bba-ca67-f02ec592b6e4' : undefined}
+                      class="contact-text-field-block"
+                    >
+                      <input
+                        class="contact-text-field w-input"
+                        maxlength="256"
+                        name={field.name}
+                        data-name={field.label}
+                        placeholder={field.placeholder}
+                        aria-label={field.label}
+                        type={field.type}
+                        id={field.id}
+                        required
+                      />
+                    </div>
+                  ))
+                }
+              </div>
+              <input
+                type="submit"
+                data-wait={waitLabel}
+                data-w-id="5a2d07fc-335f-bd2e-2f99-7b21b0b90c98"
+                style="opacity:0"
+                class="form-submit-button w-button"
+                value={submitLabel}
+              />
+            </form>
+            <div class="form-success-message w-form-done" tabindex="-1" role="region" aria-label="Email Form success">
+              <div class="body-text-default">{successMessage}</div>
+            </div>
+            <div class="form-error-message w-form-fail" tabindex="-1" role="region" aria-label="Email Form failure">
+              <div class="body-text-default">{errorMessage}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Sends the form to the endpoint in src/config/config.json (contact.formAction), e.g. Formspree,
+  // and shows the theme's form states: wait label, then the success or error panel.
+  const form = document.querySelector<HTMLFormElement>('#email-form');
+  const wrapper = form?.closest('.w-form');
+  const done = wrapper?.querySelector<HTMLElement>('.w-form-done');
+  const fail = wrapper?.querySelector<HTMLElement>('.w-form-fail');
+  const button = form?.querySelector<HTMLInputElement>('input[type="submit"]');
+
+  form?.addEventListener('submit', async (event) => {
+    // Stop the native submit and keep the interaction runtime from handling the form.
+    event.preventDefault();
+    event.stopPropagation();
+    if (!button || !done || !fail) return;
+
+    const endpoint = form.dataset.endpoint;
+    const label = button.value;
+    button.value = button.dataset.wait || label;
+    fail.style.display = 'none';
+
+    let ok = false;
+    if (endpoint) {
+      try {
+        const response = await fetch(endpoint, {
+          method: form.method.toUpperCase(),
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        ok = response.ok;
+      } catch {
+        ok = false;
+      }
+    } else {
+      console.warn('[contact] No form endpoint: set contact.formAction in src/config/config.json.');
+    }
+
+    button.value = label;
+    if (ok) {
+      form.reset();
+      form.style.display = 'none';
+      done.style.display = 'block';
+      done.focus();
+    } else {
+      fail.style.display = 'block';
+      fail.focus();
+    }
+  });
+</script>

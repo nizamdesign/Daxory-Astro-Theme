@@ -1,0 +1,28 @@
+---
+interface Props {
+  label: string;
+  /** Renders a link when set, otherwise a plain block (as in the style guide). */
+  href?: string;
+  /** Extra modifier classes, e.g. "nav" or "nav-menu". */
+  class?: string;
+  /** Interaction id, only on the element the interaction is bound to. */
+  wId?: string;
+  textClass?: string;
+}
+
+const { label, href, class: modifier, wId, textClass } = Astro.props;
+---
+
+{
+  href ? (
+    <a data-w-id={wId} href={href} class:list={['primary-button', modifier, 'w-inline-block']}>
+      <div class:list={['button-text', textClass]}>{label}</div>
+      <div class="button-hover-bg" />
+    </a>
+  ) : (
+    <div class:list={['primary-button', modifier]}>
+      <div class:list={['button-text', textClass]}>{label}</div>
+      <div class="button-hover-bg" />
+    </div>
+  )
+}

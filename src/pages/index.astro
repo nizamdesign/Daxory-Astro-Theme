@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import TextMarquee from '../components/TextMarquee.astro';
+import Hero from '../components/sections/Hero.astro';
+import LogoMarquee from '../components/sections/LogoMarquee.astro';
+import About from '../components/sections/About.astro';
+import Services from '../components/sections/Services.astro';
+import Projects from '../components/sections/Projects.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import Contact from '../components/sections/Contact.astro';
+import config from '../config/config.json';
+import { getProjects, getServices } from '../lib/strapi';
+// Initial (pre-animation) states of the homepage interactions, per breakpoint.
+import '../styles/home-interactions.css';
+
+const [services, projects] = await Promise.all([getServices(), getProjects()]);
+---
+
+<BaseLayout pageId={config.interactions.pageIds.home}>
+  <div class="page-wrapper">
+    <Navbar />
+    <main class="main">
+      <Hero />
+      <LogoMarquee />
+      <About />
+      <Services services={services} />
+      <Projects projects={projects} />
+      <Testimonials />
+      <Contact />
+      <TextMarquee />
+    </main>
+    <Footer wId="b7f4c78a-fab3-ae84-82db-6ff117e091a6" backToTop="#Hero-Section" />
+  </div>
+</BaseLayout>

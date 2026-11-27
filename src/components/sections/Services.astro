@@ -1,0 +1,64 @@
+---
+import home from '../../data/homepage.json';
+import type { Service } from '../../lib/strapi';
+
+interface Props {
+  services: Service[];
+}
+
+const { services } = Astro.props;
+const { tag, title } = home.services;
+const imageSizes = '(max-width: 767px) 100vw, (max-width: 991px) 95vw, 763.9931030273438px';
+---
+
+<section id="Service-Section" class="service-section position-relative">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="service-content-wrap">
+      <div class="service-content-block">
+        <div class="service-header-block">
+          <div class="section-tag-block">
+            <div class="tag-text">{tag}</div>
+          </div>
+          <div class="header-block position-relative overflow-none">
+            <h2 class="section-header">{title}</h2>
+            <div data-w-id="398e25aa-1bfb-21c8-d342-73e953e412d7" class="text-animate-bg-v2"></div>
+          </div>
+        </div>
+        <div class="offered-services">
+          {
+            services.map((service, index) => (
+              <div
+                data-w-id={index === 0 ? '005710c8-b806-224c-081a-a0dbf2ef6868' : undefined}
+                class="service-list-block"
+              >
+                <div class="service-image-block">
+                  <img
+                    src={service.image.src}
+                    loading="lazy"
+                    sizes={service.image.srcset ? imageSizes : undefined}
+                    srcset={service.image.srcset}
+                    alt={service.image.alt}
+                    class="service-image"
+                  />
+                </div>
+                <div class="service-list-content">
+                  <div class="service-list-flex">
+                    <div class="service-list-tag-block">
+                      <div class="service-list-tag-text">{String(index + 1).padStart(2, '0')} /</div>
+                    </div>
+                    <div class="service-list-header">
+                      <h3 class="header-large">{service.title}</h3>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-w-id="a27751a2-ec43-9b63-c700-81e16e0918b1" style="opacity:0" class="service-glow-block">
+    <img src="/images/Service-GLow.svg" loading="lazy" alt="Service Glow" class="service-glow" />
+  </div>
+</section>

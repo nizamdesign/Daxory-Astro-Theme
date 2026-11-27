@@ -1,0 +1,44 @@
+---
+import home from '../../data/homepage.json';
+
+const { lineOne, lineTwo, images } = home.hero;
+const [one, two, three, four] = images as { src: string; srcset?: string; sizes?: string; alt: string }[];
+---
+
+<section id="Hero-Section" data-w-id="f1364322-5d73-cb8b-07a9-0be081f62781" class="hero-section position-relative">
+  <div data-w-id="638e55c4-e107-b781-50a2-c5a21fbb22b4" class="hero-stiky-container">
+    <div class="hero-sticky overflow-none">
+      <div class="w-layout-blockcontainer main-container w-container">
+        <div class="hero-section-content-wrap">
+          <div class="hero-section-content-block">
+            <div class="hero-header-block">
+              <div class="hero-header-item is-one">
+                <div class="hero-text-block is-one">
+                  <h1 data-w-id="cdde2e93-7915-7d24-f955-fd12857afa4e" class="display-header is-one">{lineOne}</h1>
+                </div>
+                <div data-w-id="4495c8d5-2463-41b3-9cdb-b433f8d92322" class="hero-header-image-block one">
+                  <img src={one.src} loading="lazy" sizes={one.sizes} srcset={one.srcset} alt={one.alt} class="hero-header-image" />
+                </div>
+                <div data-w-id="4b0ae7cf-b473-039b-68a7-e910d6d61daf" class="hero-header-image-block two">
+                  <img src={two.src} loading="lazy" sizes={two.sizes} srcset={two.srcset} alt={two.alt} class="hero-header-image" />
+                </div>
+              </div>
+              <div class="hero-header-item is-two">
+                <div class="hero-text-block is-two">
+                  <h1 data-w-id="af6d09b3-1880-250a-88ee-a9829f531a41" class="display-header text-bg is-two">{lineTwo}</h1>
+                </div>
+                <div data-w-id="77b68639-f683-f0ad-ce63-b1910be64571" class="hero-header-image-block three">
+                  <img src={three.src} loading="lazy" sizes={three.sizes} srcset={three.srcset} alt={three.alt} class="hero-header-image" />
+                </div>
+                <div data-w-id="e53e5a00-f952-bd3e-3051-4cd2ad14fa2f" class="hero-header-image-block four">
+                  <img src={four.src} loading="lazy" sizes={four.sizes} srcset={four.srcset} alt={four.alt} class="hero-header-image" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-w-id="5b77410d-d596-5188-e2d5-55076265c39a" class="hero-bottom-glow"></div>
+    </div>
+  </div>
+</section>

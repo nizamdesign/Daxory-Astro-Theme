@@ -1,0 +1,44 @@
+{
+  "site": {
+    "title": "Daxory",
+    "baseUrl": "https://daxory.example.com",
+    "lang": "en",
+    "logo": "/images/Brand-Logo.svg",
+    "logoAlt": "Brand Logo",
+    "footerLogo": "/images/Daxory.svg",
+    "favicon": "/images/favicon.svg",
+    "webclip": "/images/webclip.svg"
+  },
+  "metadata": {
+    "title": "Daxory - Astro agency theme",
+    "description": "Daxory is a modern, responsive, and fully customizable portfolio theme designed for creatives, freelancers, and agencies. With a focus on sleek design and user experience, Daxory helps showcase your work professionally, attract clients, and build your personal brand.",
+    "image": "/images/Open-Graph-Image.webp"
+  },
+  "fonts": {
+    "families": [
+      "Geist:200,300,400,500,600,700,800"
+    ]
+  },
+  "contact": {
+    "formAction": "",
+    "formMethod": "post"
+  },
+  "credits": {
+    "designBy": {
+      "label": "Glimix Studio",
+      "url": "https://glimix.studio/"
+    },
+    "poweredBy": {
+      "label": "Astro",
+      "url": "https://astro.build/"
+    },
+    "copyright": "© 2025 Glimix Studio All rights reserved"
+  },
+  "interactions": {
+    "pageIds": {
+      "home": "681a3543e37b9a222a8ce9c1",
+      "styleGuide": "681a35683bfc1ed22836986d",
+      "notFound": "682160d7253219358c1cf986"
+    }
+  }
+}

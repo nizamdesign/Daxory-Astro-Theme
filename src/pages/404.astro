@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PrimaryButton from '../components/PrimaryButton.astro';
+import config from '../config/config.json';
+---
+
+<BaseLayout pageId={config.interactions.pageIds.notFound} title="Not Found" description="" noindex>
+  <div class="utility-page-wrap">
+    <div class="w-layout-blockcontainer utility-container w-container">
+      <div class="utility-page-content style-guide">
+        <div class="_404-asset-block"><img src="/images/Error-RIP-1.svg" alt="" width="431" class="_404-image" /></div>
+        <div class="utility-page-header-content width-980px">
+          <h2 class="section-header">Oops! Page not found</h2>
+          <div class="utility-summery-block top-12px">
+            <p class="body-text-default">
+              Oops! It seems like you've ventured into uncharted territory. The page you're looking for might have been moved, deleted, or never existed. Don't worry; let's get you back on track.
+            </p>
+          </div>
+          <div class="back-to-home-block">
+            <PrimaryButton href="/" label="Back To Home" textClass="weight-500" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

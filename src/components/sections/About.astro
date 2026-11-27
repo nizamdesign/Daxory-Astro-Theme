@@ -1,0 +1,69 @@
+---
+import home from '../../data/homepage.json';
+
+const { tag, lines, summary, image, info } = home.about;
+const lineClasses = ['is-one', 'is-two', 'is-three', 'is-four'];
+const infoClasses = ['is-one', 'is-two'];
+// Initial state of the about info reveal, before the interaction runs.
+const hiddenStyle =
+  '-webkit-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0';
+---
+
+<section id="About-Section" class="about-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="about-content-wrap">
+      <div class="about-content-block">
+        <div data-w-id="b071c7f1-02a9-ea64-14d9-7d9e929f00ca" class="section-tag-block">
+          <div class="tag-text">{tag}</div>
+        </div>
+        <div class="about-main-content">
+          <div data-w-id="c5e4f4ed-a260-8e61-100f-5fed24081063" class="about-header">
+            <div class="about-text-block">
+              {
+                lines.map((line, index) => (
+                  <div class="about-item">
+                    <div class:list={['about-text', lineClasses[index]]}>
+                      <h2 class="section-header">{line}</h2>
+                    </div>
+                    <div class="about-text-overlay" aria-hidden="true">
+                      <h2 class="section-header">{line}</h2>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+            <div data-w-id="6341da93-34d3-8d40-7f44-8efb2b4d9ab8" class="about-text-sm">
+              <h1 class="section-header weight-extra-light">{summary}</h1>
+            </div>
+          </div>
+          <div class="about-bottom-content">
+            <div data-w-id="237b61ba-eeae-94f5-e3b2-ae74c0d9fe99" class="about-image-block">
+              <img
+                src={image.src}
+                loading="lazy"
+                width={image.width}
+                sizes={image.sizes}
+                alt={image.alt}
+                srcset={image.srcset}
+                class="about-image"
+              />
+              <div style="height:100%;display:block" class="image-bg-animate"></div>
+            </div>
+            <div data-w-id="5f60f649-a5eb-7afc-a9fc-ebcb738ba187" class="about-info-block">
+              {
+                info.map((item, index) => (
+                  <div style={hiddenStyle} class:list={['about-info-item', infoClasses[index]]}>
+                    <div class="about-info-tag">
+                      <div class="tag-text">{item.tag}</div>
+                    </div>
+                    <p class="body-text-default">{item.text}</p>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

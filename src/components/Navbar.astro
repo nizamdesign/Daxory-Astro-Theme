@@ -1,0 +1,55 @@
+---
+import config from '../config/config.json';
+import menu from '../config/menu.json';
+import PrimaryButton from './PrimaryButton.astro';
+
+const isHome = Astro.url.pathname === '/';
+---
+
+<div
+  data-w-id="6abeffc3-52f4-e7c3-d9e4-e1c558eb5481"
+  data-animation="default"
+  data-collapse="medium"
+  data-duration="400"
+  data-easing="ease"
+  data-easing2="ease"
+  role="banner"
+  class="navbar w-nav"
+>
+  <div class="main-container w-container">
+    <div class="navbar-content-wrap">
+      <div class="navbar-content-block">
+        <a
+          href="/"
+          aria-current={isHome ? 'page' : undefined}
+          class:list={['navbar-brand-block w-nav-brand', { 'w--current': isHome }]}
+        >
+          <img src={config.site.logo} loading="lazy" alt={config.site.logoAlt} class="navbar-brand-image" />
+        </a>
+        <nav role="navigation" class="nav-menu-block w-nav-menu">
+          <div class="navbar-menu-content">
+            {
+              menu.main.map((item) => (
+                <a href={item.url} class="navbar-link-block w-inline-block">
+                  <div class="navbar-link-text">{item.name}</div>
+                </a>
+              ))
+            }
+            <PrimaryButton href={menu.cta.url} label={menu.cta.name} class="nav-menu" />
+          </div>
+        </nav>
+        <div class="navbar-buttons-block">
+          <PrimaryButton
+            href={menu.cta.url}
+            label={menu.cta.name}
+            class="nav"
+            wId="6abeffc3-52f4-e7c3-d9e4-e1c558eb5498"
+          />
+          <div class="menu-button w-nav-button">
+            <img src="/images/Nav-Menu.svg" loading="lazy" alt="Nav Menu Icon" class="menu-icon" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

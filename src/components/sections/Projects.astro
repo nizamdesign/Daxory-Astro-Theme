@@ -1,0 +1,72 @@
+---
+import home from '../../data/homepage.json';
+import type { Project } from '../../lib/strapi';
+import ProjectCard from '../ProjectCard.astro';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+const { titleOne, titleTwo } = home.projects;
+
+// The desktop layout has four positioned slots (animated individually by /js/interactions.js).
+// The first two sit before the heading, the last two after it.
+const slots = ['is-one', 'is-two', 'is-three', 'is-four'];
+const featured = projects.slice(0, slots.length).map((project, index) => ({ project, slot: slots[index] }));
+const before = featured.slice(0, 2);
+const after = featured.slice(2);
+---
+
+<section id="Project-Section" class="project-section">
+  <div data-w-id="67addb95-091c-6197-d688-2de327420b31" class="project-sticky-container">
+    <div class="project-sticky-block overflow-none">
+      <div class="w-layout-blockcontainer main-container height-100 w-container">
+        <div class="project-content-wrap">
+          {before.map(({ project, slot }) => <ProjectCard project={project} slot={slot} />)}
+          <div class="project-content-block">
+            <div data-w-id="f4c7b856-8508-ba38-4db0-8bb1096c7e26" class="project-header-block">
+              <div class="project-header-item is-one">
+                <h2 class="section-header weight-normal">{titleOne}</h2>
+              </div>
+              <div class="project-header-item is-two">
+                <h2 class="section-header weight-normal text-bg">{titleTwo}</h2>
+              </div>
+            </div>
+            <div class="project-sm-slider-block">
+              <div data-w-id="6d95dfc3-5600-2cbb-cc55-c2a375b90f83" class="project-sm-slider-content">
+                {
+                  [0, 1].map((copy) => (
+                    <div class="project-sm-slider-item" aria-hidden={copy === 1 ? 'true' : undefined}>
+                      {projects.map((project) => (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={project.title}
+                          tabindex={copy === 1 ? -1 : undefined}
+                          class="project-sm-slider-card w-inline-block"
+                        >
+                          <img
+                            src={project.image.src}
+                            loading="lazy"
+                            width="406"
+                            sizes={project.image.srcset ? '(max-width: 479px) 100vw, 405.9895935058594px' : undefined}
+                            alt={project.image.alt}
+                            srcset={project.image.srcset}
+                            class="project-sm-image"
+                          />
+                        </a>
+                      ))}
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+          {after.map(({ project, slot }) => <ProjectCard project={project} slot={slot} />)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

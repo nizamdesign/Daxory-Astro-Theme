@@ -1,0 +1,12 @@
+{
+  "main": [
+    { "name": "Home", "url": "/#Hero-Section" },
+    { "name": "About", "url": "/#About-Section" },
+    { "name": "Service", "url": "/#Service-Section" },
+    { "name": "Portfolio", "url": "/#Project-Section" }
+  ],
+  "cta": { "name": "Contact", "url": "/#Contact-Section" },
+  "footer": [
+    { "name": "Style guide", "url": "/style-guide" }
+  ]
+}

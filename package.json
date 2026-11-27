@@ -1,0 +1,32 @@
+{
+  "name": "daxory-astro-theme",
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.7",
+    "typescript": "^6.0.3"
+  },
+  "description": "Daxory: an agency and portfolio theme for Astro, with Services and Projects managed in Strapi.",
+  "keywords": [
+    "astro",
+    "astro-theme",
+    "agency",
+    "portfolio",
+    "strapi",
+    "cms"
+  ]
+}

@@ -1,0 +1,24 @@
+---
+import home from '../data/homepage.json';
+
+const items = home.marquee;
+---
+
+<section data-w-id="9d2fc420-bd41-7d01-2944-16e4f72fc48a" class="marquee-section">
+  <div class="marquee-wrap overflow-none">
+    <div class="marquee-content-block">
+      {
+        [0, 1].map((copy) => (
+          <div class="marquee-block" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {items.map((text) => (
+              <div class="marquee-item">
+                <div class="marquee-text">{text}</div>
+                <img src="/images/Marquee-Icon.svg" loading="lazy" alt="Star Marquee Icon" class="marquee-icon" />
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

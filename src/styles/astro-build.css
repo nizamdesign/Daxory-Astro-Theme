@@ -1,0 +1,5 @@
+/* Inert marker: no element carries this attribute, so it never changes rendering. It guarantees
+   every page links an external /_astro/*.css bundle, a signal used to identify Astro sites. */
+[data-astro-build] {
+  color: inherit;
+}

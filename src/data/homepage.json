@@ -1,0 +1,78 @@
+{
+  "hero": {
+    "lineOne": "Daxory",
+    "lineTwo": "studio\u00a0",
+    "images": [
+      { "src": "/images/Hero-Image-1.webp", "srcset": "/images/Hero-Image-1-p-500.webp 500w, /images/Hero-Image-1.webp 686w", "sizes": "(max-width: 767px) 100vw, 686.0069580078125px", "alt": "Hero Image" },
+      { "src": "/images/Hero-Image-2.webp", "alt": "Hero Image" },
+      { "src": "/images/Hero-Image-3.webp", "srcset": "/images/Hero-Image-3-p-500.webp 500w, /images/Hero-Image-3.webp 638w", "sizes": "(max-width: 767px) 100vw, 638.0034790039062px", "alt": "Hero Image" },
+      { "src": "/images/Hero-Image-4.webp", "srcset": "/images/Hero-Image-4-p-500.webp 500w, /images/Hero-Image-4.webp 518w", "sizes": "(max-width: 767px) 100vw, 518.0034790039062px", "alt": "Hero Image" }
+    ]
+  },
+  "logos": [
+    "/images/Logo-1.svg",
+    "/images/Logo-2.svg",
+    "/images/Logo-4.svg",
+    "/images/Logo-6.svg",
+    "/images/Logo-7.svg",
+    "/images/Logo-8.svg",
+    "/images/Logo-3.svg",
+    "/images/Logo-5.svg"
+  ],
+  "about": {
+    "tag": "About us",
+    "lines": [
+      "We build scalable, beautiful, ",
+      "result-driven websites that",
+      "agencies and startups stand",
+      "out in a digital world."
+    ],
+    "summary": "We build scalable, beautiful, and result-driven websites that help agencies and startups stand out in a digital world.",
+    "image": {
+      "src": "/images/About-Image.webp",
+      "srcset": "/images/About-Image-p-500.webp 500w, /images/About-Image-p-800.webp 800w, /images/About-Image-p-1080.webp 1080w, /images/About-Image.webp 1310w",
+      "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 95vw, 813.9931030273438px",
+      "alt": "Service Image",
+      "width": 814
+    },
+    "info": [
+      { "tag": "Overview", "text": "At Daxory, we’re your partner in crafting standout web experiences. We specialize in Webflow development, branding, and UI/UX design—helping agencies and startups scale with confidence." },
+      { "tag": "Our mission", "text": "To simplify digital experiences through thoughtful design and powerful Webflow solutions—helping brands thrive in a digital-first world." }
+    ]
+  },
+  "services": {
+    "tag": "Our service",
+    "title": "The magic we deliver"
+  },
+  "projects": {
+    "titleOne": "Selected",
+    "titleTwo": "Works"
+  },
+  "testimonials": {
+    "tag": "Testimonials",
+    "title": "What our client say",
+    "items": [
+      { "image": "/images/Client-Image-1.png", "text": "Working with Daxory was effortless. They took our messy ideas and turned them into a beautiful, functional website that actually converts." },
+      { "image": "/images/Client-Image-2.png", "text": "From kickoff to final launch, Daxory delivered top-tier design and smooth Webflow development. Professional, proactive, and insanely creative." },
+      { "image": "/images/Client-Image-3.png", "text": "They nailed our brand identity, created a seamless user journey, and gave us a CMS that’s easy to update. Can’t recommend them enough." },
+      { "image": "/images/Client-Image-4.png", "text": "Daxory took our vision and turned it into a brand and website we’re proud of. The process was smooth, collaborative, and ahead of schedule." },
+      { "image": "/images/Client-Image-5.png", "text": "The Daxory team walked us through every step, from branding to launch. It felt like we had an in-house design team." },
+      { "image": "/images/Client-Image-6.png", "text": "We needed a modern website to support our product launch—and Daxory delivered beyond expectations. Our traffic doubled within weeks." }
+    ]
+  },
+  "contact": {
+    "tag": "Contact\u00a0US",
+    "title": "We’re excited to hear from you and explore how we can bring your vision to life.",
+    "submitLabel": "Send message",
+    "waitLabel": "Please wait...",
+    "successMessage": "Thank you! Your submission has been received!",
+    "errorMessage": "Oops! Something went wrong while submitting the form.",
+    "fields": [
+      { "name": "name", "label": "Name", "placeholder": "Your full name", "type": "text", "id": "name" },
+      { "name": "Email", "label": "Email", "placeholder": "Your email", "type": "email", "id": "Email" },
+      { "name": "Phone", "label": "Phone", "placeholder": "Your phone number", "type": "tel", "id": "Phone" },
+      { "name": "Message", "label": "Message", "placeholder": "Message", "type": "text", "id": "Message" }
+    ]
+  },
+  "marquee": ["Digital builders", "Creative minds", "Strategic thinkers"]
+}

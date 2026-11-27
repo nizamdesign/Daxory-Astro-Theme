@@ -1,0 +1,56 @@
+---
+import home from '../../data/homepage.json';
+
+const { tag, title, items } = home.testimonials;
+// Initial states of the testimonial interactions, before they run.
+const loopStyle =
+  '-webkit-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 20%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)';
+const animateStyle =
+  '-webkit-transform:translate3d(0, 0%, 0) scale3d(1.3, 1.3, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0%, 0) scale3d(1.3, 1.3, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0%, 0) scale3d(1.3, 1.3, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0%, 0) scale3d(1.3, 1.3, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);display:block';
+---
+
+<section class="testimonial-section overflow-none">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="testimonial-content-wrap">
+      <div class="testimonial-content-block">
+        <div class="testimonial-header-block flex-vertical-center gap-40px">
+          <div class="section-tag-block">
+            <div class="tag-text">{tag}</div>
+          </div>
+          <div class="header-block position-relative overflow-none">
+            <h2 class="section-header weight-normal">{title}</h2>
+            <div class="text-animate-bg-v2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-w-id="74f290bc-91c6-95e1-36a6-46fe1c4657b7" class="testimonial-loop-block overflow-none">
+    <div style={loopStyle} class="testimonial-loop-content">
+      {
+        [0, 1].map((copy) => (
+          <div class="tesimonial-loop-item" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {items.map((item) => (
+              <div class="testimonial-card-block">
+                <div class="testimonial-card-content">
+                  <div class="tesitmonial-card-top">
+                    <div class="testimonial-quote-icon-block">
+                      <img src="/images/Quote-Icon.svg" loading="lazy" alt="Quote Icon" class="testimonial-quote-icon" />
+                    </div>
+                    <div class="testimonial-client-image-block">
+                      <img src={item.image} loading="lazy" alt="Client Image" class="testimonial-client-image" />
+                    </div>
+                  </div>
+                  <div class="testimonial-text-block">
+                    <div class="testimonial-text">{item.text}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <div data-w-id="bd986200-c35c-25b8-0378-04d6339eb0b8" style={animateStyle} class="testimonial-animate"></div>
+  </div>
+</section>
